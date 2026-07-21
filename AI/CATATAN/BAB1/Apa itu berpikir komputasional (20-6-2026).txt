@@ -1,0 +1,26 @@
+Apa itu berpikir komputasional ?
+
+Berpikir komputasional adalah berpikir dengan mengikuti cara komputer bekerja. Berpikir komputasional bertujuan untuk memecahkan masalah besar menjadi masalah kecil
+
+Apa itu masalah komplek ?
+Adalah masalah yang sulit diselesaikan secara langsung karena melibatkan banyak langkah, mempunyai
+
+Masalah sederhana :
+- Dapat diselesaikan dengan langkah langsung
+- Penyebabnya jelas dan tunggal
+- Solusinya dapat langsung dipraktikkan
+- - Contoh : Printer tidak aktif.
+
+Masalah Komplek :
+- Perlu analisis dan strategi
+- Penyebabnya banyak dan saling terkait.
+- Solusinya perlu uji coba dan evaluasi
+- - Contoh : Sistem pencatatan kehadiran peserta didik yang tidak efektif
+
+Latihan berpikir komputasional
+Observasi dan identifikasi Masalah
+a. Amati lingkungan sekitarmu! (lingkungan sekolah)
+b. Temukan satu situasi yang menunjukkan adanya masalah
+c. Tuliskan dalam tabel berikut.
+- | Situasi | Gejala yang terlihat | Perkiraan masalah | Dampaknya |
+- | Kantin sekolah | Antrean panjang | Alur pelayanan tidak efisien | Waktu istirahat habis untuk menunggu. |

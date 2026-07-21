@@ -1,0 +1,12 @@
+mencari suatu berita dari 5 search engine berbeda dan cari search engine mana yang lebih credible
+
+1. Urutkan kelima mesin pencari tersebut dari Peringkat 1 (Paling Bagus/Kredibel) hingga Peringkat 5 (Kurang Kredibel) berdasarkan kualitas berita yang disajikan pada halaman pertamanya!
+
+Search engine yang akan digunakan : Google, DuckDuckGo, Bing, Yahoo!, Yandex
+konfigurasi yang akan digunakan :
+- Menggunakan DNS cloudflare
+- Menggunakan VPN proton (negara singapore)
+- Menggunakan Brave Private browsing (dan tanpa akun google)
+
+Tes ini akan dijalankan di HP
+Berita yang dicari
