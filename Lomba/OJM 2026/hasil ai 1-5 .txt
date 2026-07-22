@@ -1,0 +1,178 @@
+Berikut adalah ringkasan rangkuman materi persiapan Olimpiade MikroTik untuk **Poin 1 sampai 5**:
+
+---
+
+### **1. Core Networking & OSI Model**
+
+#### **A. OSI Layer vs TCP/IP Model**
+
+* **Application (Layer 7):** Antarmuka pengguna dengan aplikasi (HTTP, HTTPS, DNS, FTP, SSH).
+* **Presentation (Layer 6):** Enkripsi, kompresi, dan format data (SSL/TLS, JPEG, ASCII).
+* **Session (Layer 5):** Membuka, mengelola, dan menutup sesi komunikasi (NetBIOS, PPTP).
+* **Transport (Layer 4):** Pengiriman data *end-to-end*, kontrol alur (*flow control*), dan error detection.
+* **TCP (Connection-oriented):** Handshake 3 arah (SYN, SYN-ACK, ACK), andal, ada *error checking* (contoh: HTTP, SSH).
+* **UDP (Connectionless):** Tanpa handshake, cepat, tidak menjamin urutan paket (contoh: DNS, DHCP, Streaming).
+
+
+* **Network (Layer 3):** Pengalamatan logis (IP Address) dan menentukan jalur pengiriman data (*Routing*). Protokol: IP, ICMP, ARP.
+* **Data Link (Layer 2):** Pengalamatan fisik (MAC Address) dan pembentukan frame. Terbagi menjadi sub-layer LLC dan MAC (contoh: Ethernet, Switch, Bridge, VLAN).
+* **Physical (Layer 1):** Transmisi bit mentah melalui media fisik (Kabel UTP, Fiber Optic, Gelombang Radio).
+
+#### **B. Proses Enkapsulasi Data**
+
+* Data $\rightarrow$ Segment (Transport) $\rightarrow$ Packet (Network) $\rightarrow$ Frame (Data Link) $\rightarrow$ Bits (Physical).
+
+#### **C. Subnetting, VLSM, & CIDR**
+
+* **CIDR (Classless Inter-Domain Routing):** Notasi prefiks penentu netmask (contoh: `/24` = `255.255.255.0`).
+* **Rumus Dasar Subnetting IPv4:**
+* Jumlah Total IP = $2^{(32 - \text{Prefix})}$
+* IP Usable (dapat dipakai host) = $2^{(32 - \text{Prefix})} - 2$ *(dikurangi Network ID & Broadcast ID)*
+* *Contoh `/29`:* Total IP = $2^3 = 8$. Usable IP = $8 - 2 = 6$.
+
+
+* **VLSM (Variable Length Subnet Mask):** Teknik pembagian IP Address secara efisien sesuai kebutuhan tiap segmen jaringan tanpa membuang alokasi IP.
+* **IPv6 Dasar:**
+* Alamat 128-bit berformat heksadesimal.
+* Jenis: **Unicast** (Global Unicast, Link-Local `fe80::`), **Multicast** (`ff00::`), **Anycast**. (IPv6 tidak memiliki Broadcast).
+
+
+
+---
+
+### **2. Pengenalan RouterOS & RouterBOARD**
+
+#### **A. Arsitektur & Penamaan MikroTik**
+
+* **Arsitektur CPU:** MIPSBE (RB951, RB750), ARM (hap ac³, RB4011), MMIPS (hEX v3), x86/CHR (Virtual Router/PC).
+* **Skema Penamaan RouterBOARD (Contoh: RB951Ui-2HnD):**
+* `9` : Seri/Generasi ke-9
+* `5` : Jumlah port Ethernet (5 port)
+* `1` : Jumlah slot miniPCI/Wireless
+* `U` : Memiliki port USB
+* `i` : Port Ethernet terakhir memiliki fitur PoE Output
+* `2HnD` : Band 2.4GHz, High power, Dual chain, 802.11n
+
+
+
+#### **B. Lisensi RouterOS**
+
+* **Level 0 (Demo):** 24 jam pemakaian.
+* **Level 1 (Free):** Fitur terbatas, tanpa garansi support.
+* **Level 3 (CPE):** Khusus perangkat Wireless Client / Station.
+* **Level 4 (AP/Standard):** Bisa untuk Access Point Wireless, 200 user Hotspot/PPPoE.
+* **Level 5 (Advanced):** 500 user Hotspot/PPPoE, cocok untuk ISP skala sedang.
+* **Level 6 (Unlimited):** Tanpa batasan jumlah tunnel/user (digunakan di CCR/Core Router).
+
+#### **C. Sistem Manajemen & Recovery**
+
+* **Metode Akses:** Winbox (Port 8291, via MAC/IP), SSH (Port 22), WebFig (Port 80), Console (Serial Serial DB9/RJ45).
+* **Backup vs Export:**
+* **Backup (`.backup`):** Format biner, menyimpan seluruh isi sistem termasuk user/password & MAC address (digunakan untuk *restore* ke router yang sama).
+* **Export (`.rsc`):** Format teks script, menyimpan perintah konfigurasi yang bisa diedit dan diimpor ke router tipe berbeda (`/import file-name=script.rsc`).
+
+
+* **Netinstall:** Software berbasis Windows untuk *re-install* RouterOS via jaringan kabel UTP saat router mengalami *bootloop* atau lupa password.
+
+---
+
+### **3. Layer 2: Bridging, Switching, & VLAN**
+
+#### **A. Bridging vs Switching**
+
+* **Bridge (Software):** Menggabungkan beberapa port fisik menjadi satu broadcast domain menggunakan pemrosesan CPU utama.
+* **Switching (Hardware):** Menggabungkan port menggunakan *Switch Chip* dedicated (**HW Offload**), sehingga beban CPU $0\%$.
+
+#### **B. VLAN (802.1Q)**
+
+* **Access Port (Untagged):** Port yang terhubung ke perangkat akhir (PC, Laptop). Menghapus *VLAN Tag* saat paket keluar ke pengguna.
+* **Trunk Port (Tagged):** Port yang menghubungkan antar-switch/router. Membawa beberapa VLAN sekaligus dengan menempelkan *VLAN Tag* pada header Ethernet.
+
+#### **C. STP/RSTP & Protection**
+
+* **Spanning Tree Protocol (STP/RSTP):** Mencegah *looping* (perputaran data tanpa henti) pada topologi Layer 2 dengan memblokir port cadangan secara otomatis.
+* **Port Isolation:** Membatasi antar-port dalam satu bridge agar tidak bisa saling berkomunikasi langsung.
+
+#### **D. ARP & IP-MAC Binding**
+
+* **ARP Table:** Pemetaan antara IP Address dan MAC Address.
+* **Keamanan Reply-Only:** Mengubah atribut interface menjadi `arp=reply-only`, kemudian mendaftarkan IP & MAC pengguna di `/ip arp` secara static. Pengguna tidak akan bisa mengakses jaringan jika mengubah IP secara manual.
+
+---
+
+### **4. Layer 3: Routing (Static, Policy, & Dynamic)**
+
+#### **A. Konsep Dasar Routing**
+
+* **Administrative Distance (AD):** Nilai prioritas jalur routing (makin kecil nilainya, makin diprioritaskan).
+* Connected/Static = `0` / `1`
+* OSPF = `110`
+* BGP = `20` (eBGP) / `200` (iBGP)
+
+
+* **Route Lookup (Longest Prefix Match):** Router menentukan jalur pengiriman paket berdasarkan kecocokan prefiks subnet terpanjang di routing table.
+
+#### **B. Static Route & Failover**
+
+* **Default Route:** Rute tujuan umum `dst-address=0.0.0.0/0 gateway=[IP_ISP]`.
+* **Failover dengan Check Gateway:**
+```text
+/ip route
+add dst-address=0.0.0.0/0 gateway=192.168.1.1 distance=1 check-gateway=ping
+add dst-address=0.0.0.0/0 gateway=192.168.2.1 distance=2
+
+```
+
+
+*(Jika link ISP 1 terputus, trafik otomatis beralih ke ISP 2).*
+
+#### **C. Policy Based Routing (PBR)**
+
+Mengarahkan jalur internet berdasarkan kriteria khusus (bukan hanya IP tujuan):
+
+1. Tandai paket/koneksi melalui `/ip firewall mangle` dengan action `mark-routing` (contoh: memisahkan trafik *Gaming* dan *Browsing*).
+2. Buat tabel routing khusus di `/ip route` yang menggunakan `routing-mark` tersebut.
+
+#### **D. Dynamic Routing (OSPF)**
+
+* **Komponen OSPF:** Router ID (identitas unik router), Area 0 (Backbone Area), Neighbor State (Full state = terhubung sempurna).
+* **Penentuan DR/BDR (Designated Router):** Pemilihan master router pada jaringan broadcast berdasarkan nilai *Priority* tertinggi atau *Router ID* terbesar.
+
+---
+
+### **5. Firewall & Traffic Management**
+
+#### **A. Firewall Filter Chains**
+
+* **Input:** Memfilter paket data yang ditujukan **ke router itu sendiri** (contoh: akses Winbox, SSH, Ping ke router).
+* **Forward:** Memfilter paket data yang **melewati router** (dari klien menuju internet atau antar-klien).
+* **Output:** Memfilter paket data yang **berasal dari router** menuju luar.
+
+#### **B. Firewall Actions & Connection State**
+
+* **Action Utama:** `accept` (izinkan), `drop` (buang tanpa notifikasi), `reject` (buang dengan pesan penolakan ICMP).
+* **Connection State:**
+* `New`: Koneksi baru yang akan dibuat.
+* `Established`: Paket lanjutan dari koneksi yang sudah berhasil dibuat.
+* `Related`: Paket pendukung koneksi lain (contoh: FTP data channel).
+* `Invalid`: Paket rusak, tidak teridentifikasi, atau berbahaya (wajib di-`drop`).
+
+
+
+#### **C. Network Address Translation (NAT)**
+
+* **Srcnat (Source NAT):** Mengubah IP asal paket.
+* `masquerade`: Mengubah IP lokal menjadi IP interface publik secara dinamis (cocok untuk IP ISP berubah-ubah).
+* `src-nat`: Mengubah IP lokal ke IP publik statis spesifik.
+
+
+* **Dstnat (Destination NAT):** Mengubah IP tujuan paket.
+* `dst-nat` / Port Forwarding: Membuka akses server di jaringan lokal dari luar internet.
+* `redirect`: Mengarahkan trafik (misal: port 80 HTTP) ke service di internal router (misal: Web Proxy).
+
+
+
+#### **D. Fasttrack**
+
+* **Fungsi:** Mengabaikan pemeriksaan Firewall/Mangle bertingkat pada paket data berkategori `Established` dan `Related`.
+* **Dampak:** Mengurangi beban CPU secara signifikan dan meningkatkan *throughput* kecepatan bandwidth.

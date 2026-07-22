@@ -1,0 +1,195 @@
+Berikut adalah panduan materi komprehensif untuk persiapan **Olimpiade MikroTik** (tingkat SMK/Nasional). Olimpiade biasanya menguji pemahaman teori mendalam, logika troubleshooting, serta kecepatan dan ketepatan praktik (Command Line & GUI).
+
+---
+
+### **1. Core Networking & OSI Model (Teori & Logika)**
+
+* **OSI Layer & TCP/IP Model:**
+* Memahami fungsi 7 layer OSI dan 4 layer TCP/IP secara mendalam.
+* Proses *Encapsulation* dan *Decapsulation*.
+* Protokol utama pada tiap layer: IP, TCP, UDP, ICMP, ARP, DHCP, DNS, HTTP/S.
+
+
+* **Subnetting & VLSM (Point Penting Olimpiade):**
+* Perhitungan IPv4 cepat (Network Address, Broadcast, Usable IP, Wildcard Mask).
+* Teknik *Variable Length Subnet Masking* (VLSM) dan *Classless Inter-Domain Routing* (CIDR).
+* Dasar IPv6 (Addressing type: Unicast, Multicast, Link-Local).
+
+
+
+---
+
+### **2. Pengenalan RouterOS & RouterBOARD**
+
+* **Arsitektur & Hardware:**
+* Mengenal arsitektur MikroTik (MIPSBE, ARM, x86, MMIPS, CHR).
+* Tipe RouterBOARD dan arti penamaannya (contoh: RB951Ui-2HnD, hEX, Cloud Router Switch).
+
+
+* **Lisensi & Instalasi:**
+* Tingkatan Lisensi RouterOS (Level 0, 1, 3, 4, 5, 6) dan fiturnya.
+* Fitur-fitur utama RouterOS.
+* Metode instalasi/recovery: Netinstall, Upgrade/Downgrade RouterOS & RouterBOOT (Firmware).
+
+
+* **Sistem Manajemen:**
+* Akses router: Winbox, SSH, Telnet, WebFig, Console/Serial Port.
+* Backup (Binary) vs Export (`.rsc` script).
+* Identity, Clock, User Management, NTP Client (SNTP).
+
+
+
+---
+
+### **3. Layer 2: Bridging, Switching, & VLAN**
+
+* **Bridge & Switch Interface:**
+* Konsep Bridging (Software switching) vs Hardware Offloading (HW Offload).
+* Port Isolation, Horizon group, dan RSTP/STP (Spanning Tree Protocol) untuk mencegah *looping*.
+
+
+* **VLAN (802.1Q):**
+* Konsep Access Port (Untagged) vs Trunk Port (Tagged).
+* Implementasi VLAN di Bridge Interface vs Switch Chip (*Switch Menu*).
+
+
+* **ARP & DHCP:**
+* ARP Table, Proxy ARP, Static ARP, dan kombinasi `Reply-Only` dengan DHCP Server untuk *IP-Mac Binding*.
+* DHCP Server, Client, Relay, Option, dan DHCP Lease Time.
+
+
+
+---
+
+### **4. Layer 3: Routing (Static, Policy, & Dynamic)**
+
+* **Konsep Routing:**
+* Routing Table, Administrative Distance (Distance), Scope, Target Scope.
+* Process *Route Lookup* (Longest Prefix Match).
+
+
+* **Static Routing:**
+* Default Route (`0.0.0.0/0`), Static Route khusus.
+* ECMP (Equal Cost Multi-Path) dan Failover menggunakan Check Gateway (Ping/Arp).
+
+
+* **Policy Based Routing (PBR):**
+* Mengarahkan trafik berdasarkan kriteria tertentu menggunakan IP Firewall Mangle (*Routing Mark*) + IP Route.
+
+
+* **Dynamic Routing (Dasar - Menengah):**
+* **OSPF (Open Shortest Path First):** Single-area & Multi-area OSPF, Router ID, Network, Neighbor State, Metric, DR/BDR Election.
+* Pengenalan dasar BGP & RIP.
+
+
+
+---
+
+### **5. Firewall & Traffic Management**
+
+* **Firewall Filter:**
+* Flow Diagram MikroTik (Packet Flow v6/v7).
+* Chain default: *Input, Forward, Output*.
+* Action: *Accept, Drop, Reject, Tarpit, Log, Passthrough*.
+* Aturan koneksi (*Connection State*): *Established, Related, New, Invalid*.
+
+
+* **Firewall NAT:**
+* **Srcnat:** Masquerade vs Src-nat (IP publik statis).
+* **Dstnat:** Port Forwarding, Redirect (Proxy).
+
+
+* **Mangle & Address List:**
+* Pengelompokan IP menggunakan *Address-List*.
+* Marking: *Packet Mark, Connection Mark, Routing Mark*.
+
+
+* **Fasttrack:**
+* Konsep dan cara kerja *Fasttrack Firewall* untuk efisiensi CPU.
+
+
+
+---
+
+### **6. QoS (Quality of Service) & Bandwidth Management**
+
+* **Simple Queue:**
+* Target, Max Limit, Limit At (CIR/MIR).
+* Konsep **Burst**: *Burst Limit, Burst Threshold, Burst Time*.
+
+
+* **Queue Tree & HTB (Hierarchical Token Bucket):**
+* Penggunaan Mangle Packet Mark untuk Queue Tree.
+* Parent Queue & Child Queue.
+
+
+* **PCQ (Per Connection Queue):**
+* Pembagian bandwidth otomatis secara adil berdasarkan *Classifier* (Src/Dst Address/Port).
+
+
+
+---
+
+### **7. Wireless (802.11 & Proprietary)**
+
+* **Standar & Frekuensi:**
+* IEEE 802.11a/b/g/n/ac/ax, Frekuensi 2.4 GHz vs 5 GHz.
+* Bandwidth channel (20MHz, 40MHz, 80MHz) & Data Rates.
+
+
+* **Mode Wireless MikroTik:**
+* AP Bridge, Station, Station Bridge, Station WDS, PseudoBridge.
+
+
+* **Keamanan & Protocol MikroTik:**
+* Security Profile: WPA, WPA2, WPA3, Pre-Shared Key (PSK).
+* NV2 & Nstreme (Protokol Wireless proprietary MikroTik).
+* Access List & Connect List.
+
+
+* **Wireless Monitoring Tools:**
+* Snooper, Frequency Scan, Alignment, Spectral Scan.
+
+
+
+---
+
+### **8. VPN, Tunneling, & PPP**
+
+* **Point-to-Point Protocol (PPP):**
+* Secrets, Profile, IP Pool.
+
+
+* **PPPoE:**
+* PPPoE Server, PPPoE Client, Service Name.
+
+
+* **Tunneling & VPN:**
+* **L2TP, PPTP, SSTP:** Konfigurasi Server & Client + IPSec Encryption.
+* **GRE Tunnel, EoIP (Ethernet over IP):** Penggabungan L2 via Tunnel.
+* **WireGuard:** Konfigurasi VPN modern di RouterOS v7.
+
+
+
+---
+
+### **9. RouterOS Services & Diagnostics Tools**
+
+* **Network Services:**
+* **DNS:** Static DNS, Cache, Allow Remote Requests, DoH (DNS over HTTPS).
+* **Web Proxy:** Transparent Proxy, Access Control (Blocking domain/extension file).
+* **Hotspot:** Captive Portal, User Profile, Walled Garden, IP Binding, RADIUS integration (Usermanager).
+
+
+* **Diagnostic & Monitoring Tools:**
+* Torch, Packet Sniffer, Bandwidth Test, Graphing, Netwatch, Ping/Traceroute, Traffic Monitor.
+
+
+
+---
+
+### **Strategi Latihan untuk Olimpiade**
+
+* **Kuasai Packet Flow v6/v7:** Memahami urutan pemrosesan paket (Mangle -> NAT -> Filter -> Routing) sangat membantu soal teori jebakan.
+* **Simulasi & Speed Run:** Latih kecepatan konfigurasi menggunakan simulasi **GNS3 / EVE-NG / CHR (Cloud Hosted Router)** atau perangkat fisik.
+* **Gunakan CLI:** Selain Winbox, kuasai perintah dasar *Command Line Interface* (CLI) RouterOS karena sering diperlombakan dalam tes tertulis/kecepatan.
