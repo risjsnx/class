@@ -1,0 +1,7 @@
+1. Perkalian a^n x a^m = a^n+m
+2. Pembagian a^n : a^m = a^n-m
+3. Pangkat (a^n)^m = a^n*m
+4. Pangkat pecahan a^m/n = n
+5. Pangkat 0 = 1
+6. Perkalian 2 bilangan pangkat (ab)^2 = (a*b)*(a*b)
+7. (a/b)^2 = (a/b) * (a/b) atau a^2/b^2
